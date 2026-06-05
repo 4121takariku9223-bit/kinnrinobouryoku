@@ -1,1 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金利の暴力</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #111;
+    --white: #fafaf8;
+    --gray: #888;
+    --light: #f3f2ef;
+    --accent: #c0392b;
+    --serif: 'Noto Serif JP', serif;
+    --sans: 'Noto Sans JP', sans-serif;
+  }
+  body { background: var(--white); color: var(--black); font-family: var(--sans); font-size: 15px; line-height: 1.8; }
 
+  /* HEADER */
+  header { border-bottom: 2px solid var(--black); padding: 28px 0 20px; }
+  .header-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .site-title { font-family: var(--serif); font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+  .site-title span { display: block; font-size: 11px; font-family: var(--sans); font-weight: 400; color: var(--gray); letter-spacing: 2px; margin-bottom: 4px; text-transform: uppercase; }
+  .tagline { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 1px; padding-bottom: 4px; }
+
+  /* NAV */
+  nav { border-bottom: 1px solid #ddd; }
+  .nav-inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; }
+  nav a { display: block; padding: 12px 16px 11px; font-size: 13px; color: var(--black); text-decoration: none; border-bottom: 2px solid transparent; transition: border-color .15s, color .15s; }
+  nav a:hover, nav a.active { border-bottom-color: var(--accent); color: var(--accent); }
+  nav a:first-child { padding-left: 0; }
+
+  /* LAYOUT */
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .main-grid { display: grid; grid-template-columns: 1fr 220px; gap: 48px; padding: 40px 0 60px; }
+
+  /* FEATURED */
+  .featured { border-bottom: 1px solid #e0e0e0; padding-bottom: 32px; margin-bottom: 32px; }
+  .featured .label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .featured h2 { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.5; margin-bottom: 10px; cursor: pointer; transition: color .15s; }
+  .featured h2:hover { color: var(--accent); }
+  .featured .meta { font-size: 12px; color: var(--gray); margin-bottom: 12px; }
+  .featured p { font-size: 14px; color: #444; line-height: 1.85; margin-bottom: 16px; }
+  .read-more { font-size: 12px; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: 1px; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+
+  /* ARTICLE LIST */
+  .article-list { display: flex; flex-direction: column; }
+  .article-item { padding: 20px 0; border-bottom: 1px solid #e8e8e8; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; cursor: pointer; }
+  .article-item:hover h3 { color: var(--accent); }
+  .article-item .cat { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); margin-bottom: 5px; }
+  .article-item h3 { font-family: var(--serif); font-size: 15px; font-weight: 700; line-height: 1.55; transition: color .15s; }
+  .article-item .date { font-size: 11px; color: var(--gray); white-space: nowrap; padding-top: 2px; }
+
+  /* SIDEBAR */
+  aside { font-size: 13px; }
+  .widget { margin-bottom: 32px; }
+  .widget-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-bottom: 2px solid var(--black); padding-bottom: 8px; margin-bottom: 14px; }
+  .profile-box { background: var(--light); padding: 16px; }
+  .profile-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+  .profile-desc { font-size: 12px; color: #555; line-height: 1.7; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--light); padding: 4px 10px; font-size: 11px; cursor: pointer; border: 1px solid #ddd; transition: all .15s; }
+  .tag:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+  .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 12px; }
+  .stat-row:last-child { border: none; }
+  .stat-val { font-weight: 700; }
+
+  /* DISCLAIMER */
+  .disclaimer { background: var(--light); border-left: 3px solid var(--accent); padding: 12px 16px; font-size: 11px; color: var(--gray); line-height: 1.7; margin-bottom: 32px; }
+
+  /* FOOTER */
+  footer { border-top: 2px solid var(--black); padding: 24px 0; text-align: center; font-size: 11px; color: var(--gray); letter-spacing: 1px; }
+
+  @media (max-width: 600px) {
+    .main-grid { grid-template-columns: 1fr; }
+    aside { display: none; }
+    .site-title { font-size: 22px; }
+    .tagline { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="site-title">
+      <span>investment blog</span>
+      金利の暴力
+    </div>
+    <div class="tagline">金で殴れ</div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="active">すべて</a>
+    <a href="#">日本株</a>
+    <a href="#">米国株</a>
+    <a href="#">投資戦略</a>
+    <a href="#">分析レポート</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="main-grid">
+    <main>
+      <!-- FEATURED -->
+      <div class="featured">
+        <div class="label">注目記事</div>
+        <h2>Bank of Innovation（4393）決算分析：営業利益率17.4%の改善と、Memento Moriへの依存リスク</h2>
+        <div class="meta">2025年5月 · 日本株 · 読了時間 8分</div>
+        <p>営業利益率が前期比9.8%から17.4%へと大幅改善。コスト構造の最適化が進んでいる一方、売上の約7割をMemento Mori一作に依存するリスク構造は変わっていない。重課金ユーザー目線で、実際のコンテンツ枯渇感も踏まえて評価する。</p>
+        <a href="#" class="read-more">続きを読む →</a>
+      </div>
+
+      <!-- ARTICLE LIST -->
+      <div class="article-list">
+        <div class="article-item">
+          <div>
+            <div class="cat">米国株</div>
+            <h3>Credo Technology（CRDO）：売上高+201.5% YoYの成長株、PER97倍は高いか</h3>
+          </div>
+          <div class="date">2025年5月</div>
+        </div>
+        <div class="article-item">
+          <div>
+            <div class="cat">投資戦略</div>
+            <h3>レバナス出口戦略：SpaceX IPOロードショーを売り時の目安にする理由</h3>
+          </div>
+          <div class="date">2025年5月</div>
+        </div>
+        <div class="article-item">
+          <div>
+            <div class="cat">日本株</div>
+            <h3>テンバガー候補の発掘：ARアドバンストテクノロジ（5578）をPER15倍以下フレームで評価する</h3>
+          </div>
+          <div class="date">2025年5月</div>
+        </div>
+        <div class="article-item">
+          <div>
+            <div class="cat">投資戦略</div>
+            <h3>NASDAQが下落した3つの理由：米中協議・CPI・FRBタカ派転換を整理する</h3>
+          </div>
+          <div class="date">2025年5月</div>
+        </div>
+        <div class="article-item">
+          <div>
+            <div class="cat">基礎知識</div>
+            <h3>レバレッジETFの逓減効果：長期保有でなぜ損するのか、数字で見る</h3>
+          </div>
+          <div class="date">2025年5月</div>
+        </div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="widget">
+        <div class="widget-title">このブログについて</div>
+        <div class="profile-box">
+          <div class="profile-name">タカリク</div>
+          <div class="profile-desc">元関東トップクラスのハンドボール選手。引退後は投資に全振り。日本株・米国株を独自視点で分析する。</div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">ウォッチリスト</div>
+        <div class="stat-row"><span>レバナス</span><span class="stat-val">保有中</span></div>
+        <div class="stat-row"><span>目標売却</span><span class="stat-val">6,000円</span></div>
+        <div class="stat-row"><span>宇宙株ファンド</span><span class="stat-val">保有中</span></div>
+        <div class="stat-row"><span>4393 BoI</span><span class="stat-val">ウォッチ中</span></div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">タグ</div>
+        <div class="tag-list">
+          <span class="tag">日本株</span>
+          <span class="tag">米国株</span>
+          <span class="tag">NASDAQ</span>
+          <span class="tag">レバナス</span>
+          <span class="tag">決算分析</span>
+          <span class="tag">テンバガー</span>
+          <span class="tag">IPO</span>
+          <span class="tag">投資戦略</span>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        ※当ブログの情報は投資の勧誘を目的とするものではありません。投資は自己責任でお願いします。
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  © 金利の暴力 &nbsp;·&nbsp; 金で殴れ &nbsp;·&nbsp; 投資は自己責任で
+</footer>
+
+</body>
+</html>
